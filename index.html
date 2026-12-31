@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saber Badminton Club</title>
+<meta name="description" content="Saber Badminton Club: how to join a session, basic rules and a courtside scoreboard.">
+<style>
+:root{--court:#0f5c46;--line:#fff;--ink:#10231d;--bg:#f4f7f3;--shuttle:#ffd23f}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.w{max-width:640px;margin:0 auto;padding:0 18px}
+header{background:var(--court);color:var(--line);padding:44px 0;border-bottom:8px solid var(--shuttle)}
+h1{font-size:clamp(2.2rem,11vw,3.6rem);line-height:1.05}
+h2{margin:30px 0 8px;font-size:1.4rem}
+ul{padding-left:20px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--line);border:3px solid var(--line);margin:10px 0}
+button,select{font:inherit;cursor:pointer;border:0;border-radius:6px;padding:10px 14px}
+.side{background:var(--court);color:#fff;padding:22px 8px;border-radius:0}
+.side b{display:block;font-size:4.5rem;line-height:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button,select{background:#dfe8e2;color:var(--ink)}
+:focus-visible{outline:3px solid var(--shuttle)}
+footer{margin:36px 0 24px;font-size:.85rem;opacity:.75}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Saber Badminton Club</h1><p>Bring a racket and court shoes. Play, learn, repeat.</p></div></header>
+<main class="w">
+<h2>Scoreboard</h2>
+<p>Tap a side when it wins the rally.</p>
+<div class="board"><button class="side" data-s="0">Side A<b id="a">0</b></button><button class="side" data-s="1">Side B<b id="b">0</b></button></div>
+<p id="msg" role="status"></p>
+<div class="tools"><button id="undo">Undo</button><button id="reset">New game</button><label>Game to <select id="to"><option value="21">21 points</option><option value="15">15 points</option></select></label></div>
+<h2>Play days</h2>
+<p>Schedule and venue to be announced.</p>
+<h2>What to bring</h2>
+<ul><li>Racket</li><li>Non-marking court shoes</li><li>Water and a small towel</li></ul>
+<h2>Quick rules</h2>
+<ul><li>A match is best of three games.</li><li>Every rally scores a point.</li><li>Win a game by two clear points.</li><li>21-point games stop at 30. 15-point games stop at 21.</li></ul>
+<h2>Court etiquette</h2>
+<ul><li>Wait for the rally to end before crossing a court.</li><li>Call your own faults honestly.</li><li>Shake hands after the game.</li></ul>
+<footer>© 2026 Jolan Clark Sorillo (xLarck). All rights reserved.</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i);let points=[];
+function score(){return[0,1].map(s=>points.filter(p=>p===s).length)}
+function winner(){const[a,b]=score(),to=+$('to').value,cap=to===21?30:21,hi=Math.max(a,b);return hi>=cap||(hi>=to&&Math.abs(a-b)>=2)?(a>b?'Side A':'Side B'):''}
+function draw(){const[a,b]=score();$('a').textContent=a;$('b').textContent=b;const w=winner();$('msg').textContent=w?w+' wins the game.':''}
+document.querySelectorAll('.side').forEach(x=>x.onclick=()=>{if(!winner()){points.push(+x.dataset.s);draw()}});
+$('undo').onclick=()=>{points.pop();draw()};
+$('reset').onclick=()=>{points=[];draw()};
+$('to').onchange=()=>{points=[];draw()};
+</script>
+</body>
+</html>
